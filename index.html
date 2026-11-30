@@ -1,0 +1,197 @@
+<title>Mustangs to Nationals</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+  /* Layout: single centered column of flexbox bands — header, hero (text + photo), letter, uses, closing CTA */
+  :root {
+    --bg: #ffffff;
+    --surface: #f2f3f5;
+    --fg: #0e0e10;
+    --muted: #5c5f66;
+    --brand: #0e0e10;
+    --gold: #d4a62a;
+    --gold-ink: #9a7412;
+    --silver: #b8bcc3;
+    --on-brand: #ffffff;
+    --line: #c9ccd2;
+    --display: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b0b0c; --surface: #18191c; --fg: #f4f4f5; --muted: #a9adb4;
+      --brand: #000000; --gold: #e0b43a; --gold-ink: #e8c25a; --silver: #8d9199; --on-brand: #ffffff; --line: #34363b;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b0b0c; --surface: #18191c; --fg: #f4f4f5; --muted: #a9adb4;
+    --brand: #000000; --gold: #e0b43a; --gold-ink: #e8c25a; --silver: #8d9199; --on-brand: #ffffff; --line: #34363b;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: var(--body); font-size: 1rem; line-height: 1.6;
+  }
+  .wrap {
+    display: flex; flex-direction: column; gap: 1.5rem;
+    max-width: 1040px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2 { font-family: var(--display); line-height: 1.05; margin: 0; text-wrap: balance; text-transform: uppercase; letter-spacing: .01em; }
+  h1 { font-size: clamp(2.6rem, 7vw, 4.25rem); font-weight: 800; }
+  h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); font-weight: 800; }
+  p { margin: 0; }
+  .eyebrow { font-size: .8rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+    background: var(--gold); color: #0e0e10;
+    font-family: var(--display); font-weight: 800; font-size: 1.25rem; text-transform: uppercase; letter-spacing: .04em;
+    padding: .7rem 1.6rem; border-radius: 6px; text-decoration: none;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(0,0,0,.18); }
+  .btn:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+
+  /* Header band */
+  .top { background: var(--brand); color: var(--on-brand); border-bottom: 4px solid var(--silver);margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: env(safe-area-inset-top, 0px); }
+  .top .wrap { flex-direction: row; align-items: center; justify-content: space-between; padding-block: .9rem; }
+  .logo { font-family: var(--display); font-weight: 800; font-size: 1.6rem; text-transform: uppercase; letter-spacing: .04em; }
+  .logo span { color: var(--gold); }
+  .top .btn { font-size: 1rem; padding: .5rem 1.1rem; }
+
+  /* Hero */
+  .hero { padding-block: 3rem 2.5rem; }
+  .hero .wrap { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 2.5rem; }
+  .hero-text { flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 1.1rem; align-items: flex-start; }
+  .hero-text h1 span { color: var(--gold-ink); }
+  .lede { font-size: 1.125rem; color: var(--muted); max-width: 34rem; }
+  .photo {
+    flex: 1 1 380px; min-width: 0; max-width: 100%; margin: 0;
+    display: flex; flex-direction: column; gap: .5rem;
+  }
+  .photo img {
+    display: block; width: 100%; max-width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+    border-radius: 10px; border: 4px solid var(--silver);
+  }
+  .photo figcaption { font-size: .85rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+
+  /* Letter */
+  .letter { padding-block: 2.5rem; }
+  .letter .wrap { flex-direction: row; flex-wrap: wrap; gap: 2.5rem; }
+  .letter-head { flex: 1 1 220px; display: flex; flex-direction: column; gap: .6rem; }
+  .letter-body {
+    flex: 3 1 420px; min-width: 0; max-width: 42rem;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 2rem; display: flex; flex-direction: column; gap: 1rem;
+  }
+  .sig { display: flex; flex-direction: column; margin-top: .5rem; }
+  .sig b { font-family: var(--display); font-size: 1.4rem; text-transform: uppercase; }
+  .sig span { color: var(--muted); font-size: .9rem; }
+
+  /* What it covers */
+  .uses { padding-block: 2.5rem; }
+  .uses-row { display: flex; flex-wrap: wrap; gap: 1rem; }
+  .use {
+    flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: .35rem;
+    padding: 1.25rem; border-top: 4px solid var(--gold); background: var(--surface); border-radius: 0 0 8px 8px;
+  }
+  .use h3 { margin: 0; font-family: var(--display); font-size: 1.35rem; text-transform: uppercase; }
+  .use p { color: var(--muted); font-size: .95rem; }
+
+  /* Closing CTA */
+  .cta { background: var(--brand); color: var(--on-brand); padding-block: 3rem; margin-top: 2rem; border-top: 4px solid var(--silver); }
+  .cta .wrap { align-items: center; text-align: center; gap: 1.1rem; }
+  .cta p { max-width: 36rem; opacity: .9; }
+  footer { padding-block: 1.5rem; color: var(--muted); font-size: .85rem; }
+  footer .wrap { flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+
+  .ph { background: color-mix(in srgb, var(--gold) 25%, transparent); padding: 0 .2em; border-radius: 3px; }
+
+  @media (max-width: 480px) {
+    .letter-body { padding: 1.25rem; }
+    .logo { font-size: 1.3rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="logo">Jupiter <span>Mustangs</span></div>
+    <a class="btn" href="https://www.zeffy.com/en-US/donation-form/jtaa-donation" target="_blank" rel="noopener">Donate</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="eyebrow">Road to the National Championship</p>
+        <h1>Help send the Jupiter <span>Mustangs</span> to Nationals</h1>
+        <p class="lede">We earned our spot. Now we need your help to get there. Every gift helps cover travel, lodging, entry fees, and meals so every player can compete at the Pop Warner National Championship in Charlotte, North Carolina, December 5–12.</p>
+        <a class="btn" href="https://www.zeffy.com/en-US/donation-form/jtaa-donation" target="_blank" rel="noopener">Donate now &rarr;</a>
+      </div>
+      <figure class="photo">
+        <img src="team-photo.jpg" alt="Jupiter Mustangs players and coaches celebrating with their trophy and medals after winning the Pop Warner Southeast Region championship">
+        <figcaption>2026 Pop Warner Southeast Region Champions</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="letter">
+    <div class="wrap">
+      <div class="letter-head">
+        <p class="eyebrow">From the sideline</p>
+        <h2>A letter from our head coach</h2>
+      </div>
+      <article class="letter-body">
+        <p>Dear Mustangs family, friends, and supporters,</p>
+        <p><span class="ph">[Placeholder]</span> Open with what this season has meant to the team: the hard work, the early practices, and the moment the team learned it had qualified for the National Championship.</p>
+        <p><span class="ph">[Placeholder]</span> Describe the opportunity: what Nationals is, who the team will face, and why competing on this stage matters for these athletes.</p>
+        <p><span class="ph">[Placeholder]</span> Explain the cost of the trip and what the team is asking for. Mention the fundraising goal and how donations will be used.</p>
+        <p><span class="ph">[Placeholder]</span> Close with thanks and an invitation to follow the team at Nationals.</p>
+        <p>With gratitude,</p>
+        <div class="sig">
+          <b><span class="ph">[Coach Name]</span></b>
+          <span>Head Coach, Jupiter Mustangs</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="uses">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Where your gift goes</p>
+        <h2>What your donation covers</h2>
+      </div>
+      <div class="uses-row">
+        <div class="use"><h3>Travel</h3><p>Flights or bus fare to get the whole roster to the tournament.</p></div>
+        <div class="use"><h3>Lodging</h3><p>Hotel rooms for players and coaches for the length of the event.</p></div>
+        <div class="use"><h3>Entry fees</h3><p>Tournament registration and required team fees.</p></div>
+        <div class="use"><h3>Meals</h3><p>Keeping players fueled between games.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Every dollar gets us closer</h2>
+      <p>Donations are processed securely through Zeffy. Thank you for supporting our athletes on their way to the National Championship.</p>
+      <a class="btn" href="https://www.zeffy.com/en-US/donation-form/jtaa-donation" target="_blank" rel="noopener">Donate to the Mustangs</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Jupiter Mustangs</span>
+    <span>Go Mustangs!</span>
+  </div>
+</footer>
