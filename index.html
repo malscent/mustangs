@@ -82,6 +82,12 @@
   .logo { font-family: var(--display); font-weight: 800; font-size: 1.6rem; text-transform: uppercase; letter-spacing: .04em; }
   .logo span { color: var(--gold); }
   .top .btn { font-size: 1rem; padding: .5rem 1.1rem; }
+  .donate-group { display: flex; flex-direction: column; align-items: flex-end; gap: .3rem; }
+  .donate-note { font-size: .75rem; line-height: 1.3; color: var(--muted); margin: 0; }
+  .donate-note b { color: var(--fg); font-weight: 600; }
+  .top .donate-note { color: var(--silver); text-align: right; }
+  .top .donate-note b { color: var(--on-brand); }
+  .hero-text .donate-group { align-items: flex-start; }
 
   /* Hero */
   .hero { padding-block: 3rem 2.5rem; }
@@ -145,7 +151,10 @@
 <header class="top">
   <div class="wrap">
     <div class="logo">Jupiter <span>Mustangs</span></div>
-    <a class="btn" href="https://www.zeffy.com/en-US/donation-form/jtaa-donation" target="_blank" rel="noopener">Donate</a>
+    <div class="donate-group">
+      <a class="btn" href="https://www.zeffy.com/en-US/donation-form/jtaa-donation" target="_blank" rel="noopener">Donate</a>
+      <p class="donate-note">*Choose team <b>&ldquo;9U Mustangs&rdquo;</b></p>
+    </div>
   </div>
 </header>
 
@@ -156,7 +165,10 @@
         <p class="eyebrow">Road to the Pop Warner National Championship</p>
         <h1>Help send the Jupiter <span>Mustangs</span> to Nationals</h1>
         <p class="lede">We earned our spot. Now we need your help to get there. Every gift helps cover travel, lodging, entry fees, and meals, so every player can compete at the Pop Warner National Championship in Charlotte, North Carolina, December 5–12.</p>
-        <a class="btn" href="https://www.zeffy.com/en-US/donation-form/jtaa-donation" target="_blank" rel="noopener">Donate now &rarr;</a>
+        <div class="donate-group">
+          <a class="btn" href="https://www.zeffy.com/en-US/donation-form/jtaa-donation" target="_blank" rel="noopener">Donate now &rarr;</a>
+          <p class="donate-note">*On the donation form, select <b>&ldquo;9U Mustangs&rdquo;</b> as your team designation.</p>
+        </div>
       </div>
       <figure class="photo">
         <img src="team-photo.jpg" alt="Jupiter Mustangs players and coaches celebrating with their trophy and medals after winning the Pop Warner Southeast Region championship">
